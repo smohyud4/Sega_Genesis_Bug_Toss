@@ -148,7 +148,10 @@ void Player::setState(State state)
 
 sf::FloatRect Player::bounds() const
 {
-    return sprite_.getGlobalBounds();
+    const float width = constants::PLAYER_HITBOX_WIDTH * constants::PIXEL_SCALE;
+    const float height = constants::PLAYER_HITBOX_HEIGHT * constants::PIXEL_SCALE;
+    const sf::Vector2f feet = sprite_.getPosition();
+    return {{feet.x - width / 2.f, feet.y - height}, {width, height}};
 }
 
 float Player::movementSpeed() const

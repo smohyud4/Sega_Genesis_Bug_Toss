@@ -63,7 +63,7 @@ Game::Game()
                         static_cast<float>(constants::INTERNAL_HEIGHT)}),
       menuFont_(assetPath("fonts/UncialAntiqua-Regular.ttf")),
       playText_(menuFont_, "Play", constants::MENU_TEXT_SIZE),
-      scoreText_(menuFont_, constants::MENU_TEXT_SIZE, score_, constants::TEXT_ANIMATION_DURATION),
+      scoreText_(menuFont_, constants::SCORE_TEXT_SIZE, score_),
       bugTexture_(assetPath("images/Bugs.png")),
       timonTexture_(assetPath("images/Timon.png")),
       pumbaTexture_(loadPumbaTexture()),
@@ -75,6 +75,7 @@ Game::Game()
       player_(pumbaTexture_, constants::PLAYER_SPEED, {constants::PLAYER_START_X, constants::PLAYER_START_Y}),
       dropper_(timonTexture_, constants::DROPPER_SPEED, randomEngine_, makeDropperPath())
 {
+    window_.setFramerateLimit(constants::FRAMERATE_LIMIT);
     window_.setMinimumSize(
         sf::Vector2u{constants::INTERNAL_WIDTH, constants::INTERNAL_HEIGHT});
 
@@ -109,7 +110,9 @@ void Game::run()
             break;
         }
 
-        const sf::Time dt = clock.restart();
+        // Clamp long frames (window drag/resize, hitches) so bugs can't teleport past
+        // the ground or tunnel through the player in a single step.
+        const sf::Time dt = std::min(clock.restart(), sf::seconds(constants::MAX_FRAME_TIME));
         update(dt);
         render();
     }
@@ -215,6 +218,13 @@ void Game::update(sf::Time dt)
 
     std::erase_if(bugs_, [this](const Bug& bug)
     {
+        // Once the game has ended this frame, ignore any further bug outcomes so the
+        // final score cannot change after endGame() has recorded it.
+        if (state_ != State::Play)
+        {
+            return false;
+        }
+
         if (bug.position().y >= constants::BUG_BOTTOM)
         {
             if (!bug.isDeadly()) endGame();
@@ -243,6 +253,11 @@ void Game::update(sf::Time dt)
 
         return false;
     });
+
+    if (state_ != State::Play)
+    {
+        return;
+    }
 
     spawnTimer_ -= dt.asSeconds();
     if (!isBurping && spawnTimer_ <= 0.f && bugs_.size() < constants::MAX_BUGS)
@@ -394,7 +409,7 @@ bool Game::spawnBug()
         return false;
     }
 
-    bugs_.emplace_back(bugTexture_, dropper_.position(), gravity, bugIndex);
+    bugs_.push_back(std::move(candidate));
     return true;
 }
 

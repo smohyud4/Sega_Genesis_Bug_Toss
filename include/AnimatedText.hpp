@@ -7,7 +7,7 @@ namespace bug_toss
 class AnimatedText
 {
 public:
-    AnimatedText(const sf::Font& font, unsigned int size, int totalScore, float duration);
+    AnimatedText(const sf::Font& font, unsigned int size, int totalScore);
 
     void update(sf::Time dt);
     void draw(sf::RenderTarget& target) const;
