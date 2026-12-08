@@ -44,7 +44,7 @@ private:
     void endGame();
     [[nodiscard]] bool spawnBug();
     [[nodiscard]] bool isPossibleToReach(const Bug& candidate) const;
-    [[nodiscard]] bool isFarEnough(const Bug& candidate) const;
+    [[nodiscard]] bool isFarEnough(const Bug& candidate, bool isDeadlyBugPresent) const;
     [[nodiscard]] float nextSpawnDelay();
     void updateDifficulty();
     void updateJoystick();

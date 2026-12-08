@@ -382,8 +382,9 @@ bool Game::spawnBug()
     }
 
     Bug candidate(bugTexture_, dropper_.position(), gravity, bugIndex);
+    const bool isDeadlyPresent = deadlyCount >= 1 || bugIndex == constants::BUG_FRAMES.size() - 1;
 
-    if (!isFarEnough(candidate))
+    if (!isFarEnough(candidate, isDeadlyPresent))
     {
         return false;
     }
@@ -472,7 +473,7 @@ bool Game::isPossibleToReach(const Bug& candidate) const
     return true;
 }
 
-bool Game::isFarEnough(const Bug& candidate) const
+bool Game::isFarEnough(const Bug& candidate, bool isDeadlyBugPresent) const
 {
     const float candidateHorizontalPosition = candidate.bounds().position.x + candidate.bounds().size.x / 2.f;
     return std::all_of(bugs_.begin(), bugs_.end(),
@@ -480,8 +481,10 @@ bool Game::isFarEnough(const Bug& candidate) const
         {
             const sf::FloatRect bounds = bug.bounds();
             const float centerX = bounds.position.x + bounds.size.x / 2.f;
-            return std::abs(candidateHorizontalPosition - centerX)
-                >= constants::MIN_BUG_DISTANCE;
+            const float dist = std::abs(candidateHorizontalPosition - centerX); 
+            return !isDeadlyBugPresent 
+                ? dist >= constants::MIN_BUG_DISTANCE
+                : dist >= constants::DEADLY_BUG_SAFETY_DISTANCE;
         });
 }
 

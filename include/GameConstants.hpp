@@ -40,7 +40,7 @@ inline constexpr float PLAYER_BURPING_DURATION = 1.5f;
 inline constexpr float PLAYER_RUNNING_DURATION = 1.f;
 inline constexpr float PLAYER_IDLE_DURATION = 1.5f;
 inline constexpr float DROPPER_RUNNING_DURATION = 1.f;
-inline constexpr float FAIRNESS_PLAYER_SPEED_FACTOR = 1.f;
+inline constexpr float FAIRNESS_PLAYER_SPEED_FACTOR = 1.02f;
 inline constexpr float FAIRNESS_OVERLAP_TOLERANCE = 6.f;
 inline constexpr float JOYSTICK_DEADZONE = 15.f;
 inline constexpr float PLAYER_START_X = 160.f;
@@ -70,6 +70,7 @@ inline constexpr std::array<Frame, 15> BUG_FRAMES{{
 
 inline const std::bitset<15> BUG_DEADLINESS("100000000000000");
 inline constexpr float MIN_BUG_DISTANCE = 30.f;
+inline constexpr float DEADLY_BUG_SAFETY_DISTANCE = 300.f;
 
 inline constexpr Frame DROPPER_FRAME{15, 104, 52, 37};
 inline constexpr Frame PLAYER_IDLE_FRAME{13, 10, 33, 38};
