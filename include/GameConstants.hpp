@@ -73,7 +73,7 @@ inline constexpr std::array<Frame, 15> BUG_FRAMES{{
 
 inline const std::bitset<15> BUG_DEADLINESS("100000000000000");
 inline constexpr float MIN_BUG_DISTANCE = 30.f;
-inline constexpr float DEADLY_BUG_SAFETY_DISTANCE = 200.f;
+inline constexpr float DEADLY_BUG_SAFETY_DISTANCE = 150.f;
 
 inline constexpr Frame DROPPER_FRAME{15, 104, 52, 37};
 inline constexpr Frame PLAYER_IDLE_FRAME{13, 10, 33, 38};

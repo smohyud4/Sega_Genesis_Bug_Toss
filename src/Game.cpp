@@ -397,7 +397,7 @@ bool Game::spawnBug()
     }
 
     Bug candidate(bugTexture_, dropper_.position(), gravity, bugIndex);
-    const bool isDeadlyPresent = deadlyCount >= 1 || bugIndex == constants::BUG_FRAMES.size() - 1;
+    const bool isDeadlyPresent = deadlyCount >= 1 || candidate.isDeadly();
 
     if (!isFarEnough(candidate, isDeadlyPresent))
     {
